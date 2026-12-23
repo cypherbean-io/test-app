@@ -126,7 +126,7 @@ preinstalled Playwright in a throwaway script that is not committed.
 
 One slice: the whole feature is far below the size of a single pull request.
 
-- [ ] **S1: Show a tested hello world page** — opening `index.html` shows "Hello,
+- [x] **S1: Show a tested hello world page** — opening `index.html` shows "Hello,
   world!", `node --test` checks it, and `CLAUDE.md` describes how to run that.
   - Depends on: none
   - Tests: the eight cases in the test plan
