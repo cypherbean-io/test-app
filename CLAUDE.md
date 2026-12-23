@@ -1,41 +1,29 @@
-# TODO: PROJECT NAME
+# test-app
 
-<!-- Target: under 200 lines. If it grows past that, move topics into
-     .claude/rules/<topic>.md with `paths:` frontmatter so they load on demand.
-     HTML comments like this one are stripped before Claude sees the file. -->
-
-TODO: one paragraph. What this project is, who uses it, what it must never do.
+A static "Hello, world!" page (`index.html`), used to try out the Claude Code workflow.
+It must never load anything from outside itself.
 
 ## Commands
 
-<!-- The highest-value lines in this file. Claude cannot guess these. -->
-
 | Task | Command |
 | --- | --- |
-| Install | `TODO` |
-| Dev server | `TODO` |
-| Test (all) | `TODO` |
-| Test (single file) | `TODO` |
-| Lint | `TODO` |
-| Typecheck | `TODO` |
-| Build | `TODO` |
+| Install | none, there are no dependencies |
+| Dev server | none, open `index.html` in a browser |
+| Test (all) | `node --test` (Node 22 or later) |
+| Test (single file) | `node --test test/index.test.mjs` |
+| Lint | none |
+| Typecheck | none |
+| Build | none |
 
 Prefer running a single test file over the whole suite while iterating.
 
 ## Decisions and invariants
 
-<!-- Only what Claude cannot learn by reading the code: decisions made outside the repo,
-     invariants that must hold, and places where the code misleads. Not a directory
-     listing or an architecture tour: Claude reads the tree itself. -->
-
-- TODO: the one or two invariants that must never be violated
-- TODO: decisions with their reason (e.g. which error helper, why not library X)
-- TODO: misleading code: a pattern that is everywhere but must not be copied
-
-## Conventions
-
-- TODO: naming, error handling, module style — only where it differs from the
-  language default.
+- The page is self-contained: no external requests, trackers or dependencies.
+- Tests use `node:test` so that nothing has to be installed.
+- The page has no JavaScript. The tests reject it, because their text checks cannot tell
+  what a script would load. Adding some means changing the policy tag and the tests on
+  purpose.
 
 ## Workflow
 
@@ -80,10 +68,3 @@ section, and push only when the user asks.
 - Do not add a dependency without asking first. Justify it and check its transitive
   footprint.
 - Do not edit `.github/workflows/**` or `.claude/**` without an explicit request.
-
-## Gotchas
-
-<!-- Append here whenever a correction has to be given twice. Over time this becomes
-     the highest-signal part of the file. -->
-
-- TODO
