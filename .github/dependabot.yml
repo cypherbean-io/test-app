@@ -15,10 +15,9 @@ updates:
     cooldown:
       default-days: 7
 
-  # Add one entry per package ecosystem this repo uses, for example:
-  # - package-ecosystem: "npm"    # or "pip", "uv", "gomod", "cargo", "bundler", ...
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-  #   cooldown:
-  #     default-days: 7
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
