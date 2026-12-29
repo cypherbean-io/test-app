@@ -252,7 +252,7 @@ Up-to-date branches required: not recorded yet. Fork approval setting: not recor
 
 S1 also does what `/kickoff` would do, so skip `/kickoff` and start with `/slice S1`.
 
-- [ ] **S1: Hello world server with a passing `ci` check** — `GET /` returns the greeting,
+- [x] **S1: Hello world server with a passing `ci` check** — `GET /` returns the greeting,
   and a pull request runs one `ci` job that scans the workflow, lints, typechecks, tests and
   builds.
   - Depends on: none
