@@ -1,10 +1,12 @@
-# TODO: PROJECT NAME
+# test-app
 
 <!-- Target: under 200 lines. If it grows past that, move topics into
      .claude/rules/<topic>.md with `paths:` frontmatter so they load on demand.
      HTML comments like this one are stripped before Claude sees the file. -->
 
-TODO: one paragraph. What this project is, who uses it, what it must never do.
+A small HTTP server that answers `GET /` with a fixed greeting. It gives this repository a
+real CI check, so its owner can show that the settings protecting `main` refuse bad changes.
+It must never listen beyond `127.0.0.1` or put any part of a request in a response.
 
 ## Commands
 
@@ -12,13 +14,14 @@ TODO: one paragraph. What this project is, who uses it, what it must never do.
 
 | Task | Command |
 | --- | --- |
-| Install | `TODO` |
-| Dev server | `TODO` |
-| Test (all) | `TODO` |
-| Test (single file) | `TODO` |
-| Lint | `TODO` |
-| Typecheck | `TODO` |
-| Build | `TODO` |
+| Install | `npm ci` |
+| Dev server | `npm run dev` |
+| Test (all) | `npm test` |
+| Test (single file) | `node --test test/app.test.ts` |
+| Lint | `npm run lint` |
+| Fix lint and format | `npm run format` |
+| Typecheck | `npm run typecheck` |
+| Build | `npm run build` |
 
 Prefer running a single test file over the whole suite while iterating.
 
@@ -28,14 +31,23 @@ Prefer running a single test file over the whole suite while iterating.
      invariants that must hold, and places where the code misleads. Not a directory
      listing or an architecture tour: Claude reads the tree itself. -->
 
-- TODO: the one or two invariants that must never be violated
-- TODO: decisions with their reason (e.g. which error helper, why not library X)
+- The CI job is called `ci`, and its workflow has no path filter or job condition. Required
+  checks are matched by name: rename the job and every pull request waits for a check that
+  never reports. A job skipped by a condition counts as passed.
+- Never use `pull_request_target`, and give the workflow no secrets. The repository is
+  public, so CI runs code from strangers' forks.
+- Node runs the `.ts` files directly in tests and `npm run dev`, and the code must work on
+  Node 22.18 (cloud VMs) as well as the version in `.nvmrc` (CI). So only TypeScript syntax
+  that Node can erase: no `enum`, `namespace` or parameter properties.
+- No runtime dependencies. Biome rather than ESLint, because typescript-eslint brings 98
+  packages and holds TypeScript below 6.1.
 - TODO: misleading code: a pattern that is everywhere but must not be copied
 
 ## Conventions
 
-- TODO: naming, error handling, module style — only where it differs from the
-  language default.
+- Relative imports end in `.ts`. The build rewrites them to `.js`.
+- A startup failure prints one line on stderr and exits 1, with no stack trace. The line
+  names a bad setting but never prints its value.
 
 ## Workflow
 
@@ -86,4 +98,7 @@ section, and push only when the user asks.
 <!-- Append here whenever a correction has to be given twice. Over time this becomes
      the highest-signal part of the file. -->
 
-- TODO
+- npm older than 11.10 ignores `min-release-age` in `.npmrc` without saying so. Check
+  `npm --version` before any command that changes `package-lock.json`.
+- Dependabot doesn't update the zizmor version in `.github/workflows/ci.yml`: bump it by hand.
+- Biome exits 0 on warnings unless it gets `--error-on-warnings`. Keep that flag in `lint`.

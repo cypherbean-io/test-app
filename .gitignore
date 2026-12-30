@@ -14,3 +14,7 @@ plans/
 *.key
 secrets/
 .mcp.local.json
+
+# --- Node ---
+node_modules/
+dist/

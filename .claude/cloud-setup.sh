@@ -21,9 +21,10 @@ warn() { echo "cloud-setup: $1 did not install" >&2; }
 # GitHub Actions linter (.claude/rules/ci.md), no release younger than 7 days
 ( uv tool install --quiet --exclude-newer "7 days" zizmor || warn zizmor ) &
 
-# npm 11.10 or later, if this repo sets min-release-age in .npmrc: older versions ignore
-# the setting without saying so, and the image had npm 10.9 in December 2026.
-# ( npm install -g npm@11 || warn npm ) &
+# npm 11.10 or later, for min-release-age in .npmrc: older versions ignore the setting
+# without saying so, and the image had npm 10.9 in December 2026. That npm can't apply the
+# cooldown to itself, so --before does.
+( npm install -g npm@11 --before="$(date -d '7 days ago' +%F)" || warn npm ) &
 
 # Anything else the project needs that the VM lacks, for example:
 # ( apt-get update && apt-get install -y shellcheck || warn shellcheck ) &
